@@ -1,0 +1,39 @@
+PROYECTO: Panini Mundial 2026
+
+Tecnología:
+- Django
+- Visual Studio Code
+
+Estructura:
+mundial26
+ ├── app_panini
+ ├── mundial26
+ ├── manage.py
+
+Ya realizado:
+- Proyecto creado
+- App app_panini creada
+- Modelo Pais creado
+- Campos:
+  - nombre
+  - grupo
+  - bandera
+  - imagen
+
+Archivos creados:
+- app_panini/views.py
+- app_panini/urls.py
+- templates/paises.html
+- templates/detalle_pais.html
+
+Funciona:
+- Administrador Django
+- Cargar países
+- Subir imágenes
+- Mostrar países
+- Página individual de cada país
+
+Pendiente:
+- Mejorar diseño
+- Agregar más información
+- Crear jugadores/cromos si se desea

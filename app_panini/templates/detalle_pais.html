@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ pais.nombre }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .tarjeta {
+            background: white;
+            width: 350px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px gray;
+        }
+
+        .bandera {
+            width: 100px;
+            height: 60px;
+        }
+
+        .imagen {
+            width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="tarjeta">
+
+    <h1>{{ pais.nombre }}</h1>
+
+    <img class="bandera" src="{{ pais.bandera.url }}">
+
+    <h2>Grupo: {{ pais.grupo }}</h2>
+
+    <img class="imagen" src="{{ pais.imagen.url }}">
+
+</div>
+
+</body>
+</html>

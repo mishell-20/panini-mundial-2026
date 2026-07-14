@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panini Mundial 2026</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0066cc;
+        }
+
+        .contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px gray;
+        }
+
+        .tarjeta img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .bandera {
+            width: 80px;
+            height: 50px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .grupo {
+            color: #0066cc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌎 Panini Mundial 2026 🌎</h1>
+
+<div class="contenedor">
+
+{% for pais in paises %}
+
+<div class="tarjeta">
+
+    <img class="bandera" src="{{ pais.bandera.url }}">
+
+    <h2>
+        <a href="{% url 'detalle_pais' pais.id %}">
+            {{ pais.nombre }}
+        </a>
+    </h2>
+
+    <p class="grupo">
+        Grupo: {{ pais.grupo }}
+    </p>
+
+    <img src="{{ pais.imagen.url }}">
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
