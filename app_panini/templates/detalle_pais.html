@@ -1,47 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
+    <meta charset="UTF-8">
     <title>{{ pais.nombre }}</title>
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            text-align: center;
+            margin: 0;
+            padding: 30px;
+            background: #e9e4d8;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
-        .tarjeta {
+        .contenedor {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .cabecera {
             background: white;
-            width: 350px;
-            margin: 40px auto;
-            padding: 20px;
             border-radius: 15px;
-            box-shadow: 0px 4px 10px gray;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
         }
 
         .bandera {
-            width: 100px;
-            height: 60px;
+            width: 120px;
+            height: auto;
+            margin: 10px;
         }
 
-        .imagen {
-            width: 300px;
+        .seleccion {
+            width: 400px;
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        h2 {
+            color: #b8860b;
+        }
+
+        .album {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .estampa {
+            background: white;
+            border: 4px solid #d4af37;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 5px 12px rgba(0,0,0,.25);
+            transition: .3s;
+        }
+
+        .estampa:hover {
+            transform: scale(1.05);
+        }
+
+        .foto {
+            width: 160px;
+            height: 190px;
+            object-fit: cover;
+            border: 3px solid #d4af37;
             border-radius: 10px;
         }
+
+        .numero {
+            margin-top: 10px;
+            display: inline-block;
+            background: #003366;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .nombre {
+            font-size: 22px;
+            font-weight: bold;
+            color: #003366;
+            margin: 10px 0;
+        }
+
+        .dato {
+            margin: 5px;
+            color: #444;
+        }
+
+        .descripcion {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
     </style>
+
 </head>
 
 <body>
 
-<div class="tarjeta">
+<div class="contenedor">
 
-    <h1>{{ pais.nombre }}</h1>
+    <div class="cabecera">
 
-    <img class="bandera" src="{{ pais.bandera.url }}">
+        <h1>{{ pais.nombre }}</h1>
 
-    <h2>Grupo: {{ pais.grupo }}</h2>
+        <img src="{{ pais.bandera.url }}" class="bandera" alt="Bandera">
 
-    <img class="imagen" src="{{ pais.imagen.url }}">
+        <h2>Grupo {{ pais.grupo }}</h2>
+
+        <img src="{{ pais.imagen.url }}" class="seleccion" alt="Selección">
+
+    </div>
+
+    <h1 style="text-align:center;">Plantilla Oficial</h1>
+
+    <div class="album">
+
+        {% for jugador in pais.jugadores.all %}
+
+        <div class="estampa">
+
+            <img src="{{ jugador.imagen.url }}" class="foto" alt="{{ jugador.nombre }}">
+
+            <div class="numero">
+                #{{ jugador.numero }}
+            </div>
+
+            <div class="nombre">
+                {{ jugador.nombre }}
+            </div>
+
+            <div class="dato">
+                <strong>Posición:</strong> {{ jugador.posicion }}
+            </div>
+
+            <div class="dato">
+                <strong>Club:</strong> {{ jugador.club }}
+            </div>
+
+            <div class="dato">
+                <strong>Nacimiento:</strong> {{ jugador.fecha_nacimiento }}
+            </div>
+
+            <div class="descripcion">
+                {{ jugador.descripcion }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h2>No existen jugadores registrados para este país.</h2>
+
+        {% endfor %}
+
+    </div>
 
 </div>
 
